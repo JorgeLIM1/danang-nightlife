@@ -48,6 +48,21 @@ h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2
 .source a{color:var(--accent)}
 .gallery-title{margin-top:8px}
 @media(min-width:600px){.gallery{grid-template-columns:repeat(3,1fr)}.shot:first-child{grid-column:span 3}}
+
+.related{margin-top:40px}
+.related h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px;display:inline-block}
+.related-sub{font-size:12px;color:#8a7a5f;letter-spacing:.06em;margin-bottom:14px}
+.rel-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.rel-grid{grid-template-columns:repeat(3,1fr)}}
+.rel-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.rel-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(60,40,20,.12)}
+.rel-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.rel-card .rb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.rel-card .rc-chip{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:2px}
+.rel-card .rc-title{font-size:14px;font-weight:700;line-height:1.3}
+.rel-card .rc-meta{font-size:12px;color:#8a7a5f}
+.rel-brand{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+
 </style>
 </head>
 <body>
@@ -68,6 +83,16 @@ h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2
 <section class="facts"><h2>알아두면 좋은 점</h2><ul class="fact-list"><li>영업 17:30~23:00</li><li>맥주세트 $100 · 소주세트 $120 · 양주세트 $170</li><li>TC $50</li><li>방문 전 예약 권장</li></ul></section>
 <section class="photos"><h2>매장 사진</h2><div class="gallery"><figure class="shot"><img src="https://vn-hyena.com/data/file/danang/eden_72_1_902fb910.jpg" alt="다낭 Eden Karaoke 사진 1" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/file/danang/thumb-thumb-7b018c827432d9b37a214761cfb43782_ZJVyBfos_b3f37fdcd29e88e3f49c4117b1fed3586d2b2af6_400x0_400x500.webp" alt="다낭 Eden Karaoke 사진 2" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/file/danang/thumb-thumb-7b018c827432d9b37a214761cfb43782_ckLqCirk_6ffe85aa1286242f4cbdf6aab5456c5048836c03_400x0_400x500.webp" alt="다낭 Eden Karaoke 사진 3" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/file/danang/thumb-thumb-luna_78_0_3682b243_400x0_400x500.webp" alt="다낭 Eden Karaoke 사진 4" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/file/danang/thumb-thumb-golf_70_0_c3812a78_400x0_400x500.webp" alt="다낭 Eden Karaoke 사진 5" loading="lazy"></figure></div></section>
 <section class="reserve"><h2>예약 · 문의</h2><div class="actions"><a class="c-btn" style="--cbg:#ffee00;--cfg:#191600" href="http://qr.kakao.com/talk/5SsC_UYoEzjwfa5_zrsySRfTflE-" target="_blank" rel="noopener">카카오톡</a><a class="c-btn" style="--cbg:#2AABEE;--cfg:#fff" href="https://t.me/vnhyena69" target="_blank" rel="noopener">텔레그램</a><a class="c-btn" style="--cbg:#25D366;--cfg:#fff" href="https://wa.me/84775840941" target="_blank" rel="noopener">WhatsApp</a><a class="c-btn" style="--cbg:#06C755;--cfg:#fff" href="https://line.me/ti/p/Tw4A7VEQpG" target="_blank" rel="noopener">LINE</a><a class="c-btn" style="--cbg:#07C160;--cfg:#fff" href="https://u.wechat.com/kGkuURMpxpe9ll5GrA72cm0?s=3" target="_blank" rel="noopener">WeChat</a></div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=16.0484272,108.2162024" target="_blank" rel="noopener">구글맵에서 보기 →</a></section>
+<section class="related"><h2>관련 업소</h2><p class="related-sub">같은 브랜드 · 가까운 위치 순으로 추천합니다</p><div class="rel-grid"><a class="rel-card" href="76.html">
+          <img src="https://vn-hyena.com/data/file/danang/thumb-f2ddf69b872f3c22fbd1cab706a349ac_5SW2rCnV_43b6ab29811863090aaafc8892e6a482554e0edc_400x500.webp" alt="다낭 뉴사쿠라 위치 가격 이용방법 안내" loading="lazy">
+          <div class="rb"><span class="rc-chip">남성전용</span><span class="rc-title">다낭 뉴사쿠라 위치 가격 이용방법 안내</span><span class="rc-meta">📍 다낭-한강 · 🕒 10:00~03:00</span></div>
+        </a><a class="rel-card" href="51.html">
+          <img src="https://vn-hyena.com/data/file/danang/thumb-hy_restore_51_0_37b17f12_400x500.webp" alt="다낭 준코 가라오케 예약 및 이용방법" loading="lazy">
+          <div class="rb"><span class="rc-chip">가라오케</span><span class="rc-title">다낭 준코 가라오케 예약 및 이용방법</span><span class="rc-meta">📍 다낭 · 🕒 18:00~03:30</span></div>
+        </a><a class="rel-card" href="38.html">
+          <img src="https://vn-hyena.com/data/file/danang/thumb-hy_restore_38_0_1a0b5d5f_400x500.webp" alt="다낭 돈키호테 Vip 누루 코스 및 이용방법" loading="lazy">
+          <div class="rb"><span class="rc-chip">남성전용</span><span class="rc-title">다낭 돈키호테 Vip 누루 코스 및 이용방법</span><span class="rc-meta">📍 다낭 · 🕒 14:00~01:00</span></div>
+        </a></div></section>
 <p class="source">원본 데이터: <a href="https://vn-hyena.com/bbs/board.php?bo_table=danang&amp;wr_id=72" target="_blank" rel="noopener">vn-hyena.com</a> · 사진: 매장 제공</p>
 </div>
 </body>

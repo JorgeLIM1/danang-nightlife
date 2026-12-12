@@ -48,6 +48,21 @@ h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2
 .source a{color:var(--accent)}
 .gallery-title{margin-top:8px}
 @media(min-width:600px){.gallery{grid-template-columns:repeat(3,1fr)}.shot:first-child{grid-column:span 3}}
+
+.related{margin-top:40px}
+.related h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px;display:inline-block}
+.related-sub{font-size:12px;color:#8a7a5f;letter-spacing:.06em;margin-bottom:14px}
+.rel-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.rel-grid{grid-template-columns:repeat(3,1fr)}}
+.rel-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.rel-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(60,40,20,.12)}
+.rel-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.rel-card .rb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.rel-card .rc-chip{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:2px}
+.rel-card .rc-title{font-size:14px;font-weight:700;line-height:1.3}
+.rel-card .rc-meta{font-size:12px;color:#8a7a5f}
+.rel-brand{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+
 </style>
 </head>
 <body>
@@ -68,6 +83,16 @@ h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2
 <section class="facts"><h2>알아두면 좋은 점</h2><ul class="fact-list"><li>다낭 이용 안내</li><li>영업 12:00~23:00</li><li>카카오톡 예약</li><li>매장 방문 전 예약 권장</li></ul></section>
 <section class="photos"><h2>매장 사진</h2><div class="gallery"><figure class="shot"><img src="https://vn-hyena.com/data/file/danang/7b018c827432d9b37a214761cfb43782_zoH7VcQ2_f4f4ffc435d47c379dcd771561456661b778156d.webp" alt="다낭 청룡열차 사진 1" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/editor/2609/thumb-dragon_igPXVlBA_01_900x1637.webp" alt="다낭 청룡열차 사진 2" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/editor/2609/thumb-dragon_Z1q0PNSL_02_900x1230.webp" alt="다낭 청룡열차 사진 3" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/editor/2609/thumb-dragon_dQ8oQFGf_03_900x1454.webp" alt="다낭 청룡열차 사진 4" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/editor/2609/thumb-dragon_kUerHViE_04_900x1623.webp" alt="다낭 청룡열차 사진 5" loading="lazy"></figure></div></section>
 <section class="reserve"><h2>예약 · 문의</h2><div class="actions"><a class="c-btn" style="--cbg:#ffee00;--cfg:#191600" href="http://qr.kakao.com/talk/5SsC_UYoEzjwfa5_zrsySRfTflE-" target="_blank" rel="noopener">카카오톡</a><a class="c-btn" style="--cbg:#2AABEE;--cfg:#fff" href="https://t.me/vnhyena69" target="_blank" rel="noopener">텔레그램</a><a class="c-btn" style="--cbg:#25D366;--cfg:#fff" href="https://wa.me/84775840941" target="_blank" rel="noopener">WhatsApp</a><a class="c-btn" style="--cbg:#06C755;--cfg:#fff" href="https://line.me/ti/p/Tw4A7VEQpG" target="_blank" rel="noopener">LINE</a><a class="c-btn" style="--cbg:#07C160;--cfg:#fff" href="https://u.wechat.com/kGkuURMpxpe9ll5GrA72cm0?s=3" target="_blank" rel="noopener">WeChat</a></div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=16.0704351,108.2364421" target="_blank" rel="noopener">구글맵에서 보기 →</a></section>
+<section class="related"><h2>관련 업소</h2><p class="related-sub">같은 브랜드 · 가까운 위치 순으로 추천합니다</p><div class="rel-grid"><a class="rel-card" href="61.html">
+          <img src="https://vn-hyena.com/data/file/danang/thumb-7b018c827432d9b37a214761cfb43782_bg6OmuA8_07682751ed0833e9337726aabc23401b01bb2d88_400x500.webp" alt="다낭 수 사우나 이용 및 예약" loading="lazy">
+          <div class="rb"><span class="rc-chip">남성전용</span><span class="rc-title">다낭 수 사우나 이용 및 예약</span><span class="rc-meta">📍 다낭-선짜 · 🕒 12:00~00:00</span></div>
+        </a><a class="rel-card" href="65.html">
+          <img src="https://vn-hyena.com/data/file/danang/thumb-7b018c827432d9b37a214761cfb43782_BWaeC1S6_09b93eb9067f54fbbaebccb20ff9c36d8e228fb4_400x500.webp" alt="다낭 뉴라이프 이용 및 예약" loading="lazy">
+          <div class="rb"><span class="rc-chip">남성전용</span><span class="rc-title">다낭 뉴라이프 이용 및 예약</span><span class="rc-meta">📍 다낭-미케비치 · 🕒 10:00~23:40</span></div>
+        </a><a class="rel-card" href="78.html">
+          <img src="https://vn-hyena.com/data/file/danang/thumb-luna_78_0_3682b243_400x500.webp" alt="다낭 루나바 LUNA Lounge &amp; Girl&#x27;s Bar 이용 안내" loading="lazy">
+          <div class="rb"><span class="rc-chip">가라오케</span><span class="rc-title">다낭 루나바 LUNA Lounge &amp; Girl&#x27;s Bar 이용 안내</span><span class="rc-meta">📍 다낭-안하이 · 🕒 19:30~03:00</span></div>
+        </a></div></section>
 <p class="source">원본 데이터: <a href="https://vn-hyena.com/bbs/board.php?bo_table=danang&amp;wr_id=33" target="_blank" rel="noopener">vn-hyena.com</a> · 사진: 매장 제공</p>
 </div>
 </body>
