@@ -45,6 +45,19 @@ a{color:inherit;text-decoration:none}
 .btn{margin-top:auto;text-align:center;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:8px;border-radius:8px;font-size:13px;font-weight:700}
 .btn:hover{background:var(--accent);color:#fff}
 .section-title{margin:40px 0 16px;font-size:22px;border-left:4px solid var(--accent);padding-left:12px;display:flex;justify-content:space-between;align-items:center}
+.w-img-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.w-img-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px dashed #3a3a46;color:var(--muted);padding:8px 12px;border-radius:8px;font-size:13px;cursor:pointer}
+.w-img-btn:hover{border-color:var(--accent);color:var(--text)}
+.w-img-name{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
+.w-img-clear{background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer}
+.w-img-preview img{max-width:100%;border-radius:8px;margin-top:8px}
+ .post-venue{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--gold);border:1px solid var(--gold);padding:4px 10px;border-radius:6px}
+.post-venue:hover{background:var(--gold);color:#1a1a20}
+.post-img{margin-top:10px}
+.post-img img{max-width:100%;border-radius:8px;cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}
+.lightbox.show{display:flex}
+.lightbox img{max-width:92vw;max-height:92vh;border-radius:8px}
 .write-btn{background:var(--accent);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer}
 .write-btn:hover{filter:brightness(1.1)}
 .community{display:flex;flex-direction:column;gap:16px}
@@ -517,7 +530,14 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-t
       <option>남성전용</option><option>가라오케</option><option>황제투어</option><option>일반마사지</option>
     </select>
     <input id="w-title" placeholder="제목">
+    <select id="w-venue"><option value="">연동 업소 (선택)</option></select>
     <textarea id="w-body" placeholder="내용을 입력하세요..."></textarea>
+    <div class="w-img-row">
+      <label class="w-img-btn">📷 사진 첨부<input type="file" id="w-img" accept="image/*" style="display:none"></label>
+      <span id="w-img-name" class="w-img-name"></span>
+      <button type="button" id="w-img-clear" class="w-img-clear" style="display:none">✕ 제거</button>
+    </div>
+    <div class="w-img-preview" id="w-img-preview"></div>
     <div class="modal-actions">
       <button class="modal-cancel" id="w-cancel">취소</button>
       <button class="modal-submit" id="w-submit">등록</button>
@@ -541,11 +561,16 @@ function escapeHTML(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&
 function postHTML(p,liked){
   const id=p.id;
   const base=p.likes||0;
+  const venueLink=p.venue_venue?`<a class="post-venue" href="${p.venue_venue}" target="_blank" rel="noopener">🏪 ${escapeHTML(p.venue_title||'업소')}</a>`:'';
+  const img=p.image?`<div class="post-img"><img src="${p.image}" alt="" loading="lazy"></div>`:'';
+  const mine=p.author?`<button class="del-post" data-id="${id}" title="내 글 삭제">🗑</button>`:'';
   return `
-    <article class="post" data-id="${id}" data-search="${escapeHTML((p.title+' '+(p.body||'')+' '+p.category).toLowerCase())}">
-      <div class="post-head"><span class="chip">${escapeHTML(p.category)}</span><span class="author">${escapeHTML(p.author||'익명')}</span><span class="date">${escapeHTML(p.date)}</span></div>
+    <article class="post user-post" data-id="${id}" data-search="${escapeHTML((p.title+' '+(p.body||'')+' '+p.category).toLowerCase())}">
+      <div class="post-head"><span class="chip">${escapeHTML(p.category)}</span><span class="author">${escapeHTML(p.author||'익명')}</span><span class="date">${escapeHTML(p.date)}</span>${mine}</div>
       <h4 class="post-title">${escapeHTML(p.title)}</h4>
+      ${venueLink}
       <p class="post-body">${escapeHTML(p.body||'')}</p>
+      ${img}
       <div class="post-foot">
         <button class="like" data-id="${id}" data-base="${base}">👍 <span class="cnt">${base}</span></button>
         <button class="toggle-comments" data-id="${id}">💬 댓글 <span class="ccnt">${(store[id]||[]).length}</span></button>
@@ -563,8 +588,7 @@ function postHTML(p,liked){
 
 function refreshUserPosts(){
   const community=document.getElementById('community');
-  const existing=community.querySelector('.user-post');
-  if(existing)existing.remove();
+  community.querySelectorAll('.user-post').forEach(el=>el.remove());
   const html=userPosts.slice().reverse().map(p=>postHTML(p)).join('');
   community.insertAdjacentHTML('afterbegin',html);
   bindPostEvents();
@@ -635,20 +659,108 @@ const modal=document.getElementById('write-modal');
 document.getElementById('write-btn').addEventListener('click',()=>modal.classList.add('show'));
 document.getElementById('w-cancel').addEventListener('click',()=>modal.classList.remove('show'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
+// populate venue dropdown from cards
+(function(){
+  const sel=document.getElementById('w-venue');
+  const cards=Array.from(document.querySelectorAll('#grid .card'));
+  const byCat={};
+  cards.forEach(c=>{
+    const t=c.querySelector('.title a');
+    const link=c.querySelector('.btn');
+    if(!t||!link)return;
+    const cat=c.dataset.cat;
+    (byCat[cat]=byCat[cat]||[]).push({title:t.textContent.trim(),href:link.getAttribute('href')});
+  });
+  Object.keys(byCat).sort().forEach(cat=>{
+    const og=document.createElement('optgroup');
+    og.label=cat;
+    byCat[cat].forEach(v=>{
+      const o=document.createElement('option');
+      o.value=v.href; o.textContent=v.title; o.dataset.title=v.title;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+})();
+
+let wImageData='';
+const wImgInput=document.getElementById('w-img');
+const wImgName=document.getElementById('w-img-name');
+const wImgClear=document.getElementById('w-img-clear');
+const wImgPreview=document.getElementById('w-img-preview');
+wImgInput.addEventListener('change',()=>{
+  const f=wImgInput.files[0];
+  if(!f)return;
+  if(f.size>1.5*1024*1024){alert('이미지 용량이 너무 큽니다 (1.5MB 이하).');wImgInput.value='';return;}
+  const r=new FileReader();
+  r.onload=()=>{
+    wImageData=r.result;
+    wImgName.textContent=f.name;
+    wImgClear.style.display='inline';
+    wImgPreview.innerHTML='<img src="'+wImageData+'" alt="">';
+  };
+  r.readAsDataURL(f);
+});
+wImgClear.addEventListener('click',()=>{wImageData='';wImgInput.value='';wImgName.textContent='';wImgClear.style.display='none';wImgPreview.innerHTML='';});
+
+// lightbox
+const lightbox=document.createElement('div');
+lightbox.className='lightbox';
+lightbox.innerHTML='<img alt="">';
+document.body.appendChild(lightbox);
+lightbox.addEventListener('click',()=>lightbox.classList.remove('show'));
+document.addEventListener('click',e=>{
+  const img=e.target.closest('.post-img img');
+  if(img){lightbox.querySelector('img').src=img.src;lightbox.classList.add('show');}
+});
+
+// delete own post
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.del-post');
+  if(!btn)return;
+  const id=btn.dataset.id;
+  if(!confirm('이 글을 삭제할까요?'))return;
+  const idx=userPosts.findIndex(p=>p.id===id);
+  if(idx>-1){userPosts.splice(idx,1);store['user_posts']=userPosts;save(store);refreshUserPosts();syncTabCounts();applyFilterSort();}
+});
+
+// sync tab counts with user posts
+function syncTabCounts(){
+  document.querySelectorAll('.tab').forEach(t=>{
+    const f=t.dataset.filter;
+    if(f==='all')return;
+    const n=userPosts.filter(p=>p.category===f).length+staticCatCount[f];
+    const span=t.querySelector('.n');
+    if(span)span.textContent=n;
+  });
+  const allTab=document.querySelector('.tab[data-filter="all"] .n');
+  if(allTab)allTab.textContent=25+userPosts.length;
+}
+const staticCatCount={'남성전용':14,'가라오케':6,'황제투어':3,'일반마사지':2};
+
 document.getElementById('w-submit').addEventListener('click',()=>{
   const author=document.getElementById('w-author').value.trim();
   const category=document.getElementById('w-category').value;
   const title=document.getElementById('w-title').value.trim();
   const body=document.getElementById('w-body').value.trim();
+  const venueSel=document.getElementById('w-venue');
+  const venueOpt=venueSel.selectedOptions[0];
+  const venue_venue=venueOpt&&venueOpt.value?venueOpt.value:'';
+  const venue_title=venueOpt&&venueOpt.dataset?venueOpt.dataset.title:'';
   if(!title){alert('제목을 입력하세요.');return;}
   const p={id:'u'+Date.now(),author,category,title,body,date:new Date().toISOString().slice(0,10),likes:0};
+  if(venue_venue){p.venue_venue=venue_venue;p.venue_title=venue_title;}
+  if(wImageData)p.image=wImageData;
   userPosts.push(p);
   store['user_posts']=userPosts;
   save(store);
   document.getElementById('w-title').value='';
   document.getElementById('w-body').value='';
+  venueSel.value='';
+  wImageData='';wImgInput.value='';wImgName.textContent='';wImgClear.style.display='none';wImgPreview.innerHTML='';
   modal.classList.remove('show');
   refreshUserPosts();
+  syncTabCounts();
   applyFilterSort();
 });
 
@@ -699,7 +811,7 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   applyFilterSort();
 }));
 
-if(userPosts.length)refreshUserPosts();
+if(userPosts.length){refreshUserPosts();syncTabCounts();}
 </script>
 </body>
 </html>
