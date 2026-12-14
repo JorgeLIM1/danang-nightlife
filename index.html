@@ -75,7 +75,9 @@ a{color:inherit;text-decoration:none}
 .thumb{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .status{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700}
-.status.open{background:#1f9d55;color:#fff}
+.status{background:#55555f;color:#fff}
+.status.closed{background:#55555f;color:#fff}
+.status:not(.closed){background:#1f9d55}
 .recseal{position:absolute;top:8px;right:8px;background:var(--gold);color:#000;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
 .body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -192,7 +194,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="선짜" data-cat="일반마사지" data-search="다낭 서혜부 회음부 전문 cat's spa 다낭-선짜 일반마사지">
         <a class="thumb" href="venues/3.html">
           <img src="venues/banners/banner-3.webp" alt="다낭 서혜부 회음부 전문 Cat's Spa" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="3" aria-label="즐겨찾기">♡</button>
         </a>
@@ -207,7 +209,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="미케비치" data-cat="남성전용" data-search="다낭 사쿠라 본점 가격 위치 및 이용과 예약법 다낭-미케비치 남성전용">
         <a class="thumb" href="venues/75.html">
           <img src="venues/banners/banner-75.webp" alt="다낭 사쿠라 본점 가격 위치 및 이용과 예약법" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="75" aria-label="즐겨찾기">♡</button>
         </a>
@@ -222,7 +224,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="미케비치" data-cat="남성전용" data-search="다낭 뉴라이프 이용 및 예약 다낭-미케비치 남성전용">
         <a class="thumb" href="venues/65.html">
           <img src="venues/banners/banner-65.webp" alt="다낭 뉴라이프 이용 및 예약" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="65" aria-label="즐겨찾기">♡</button>
         </a>
@@ -237,7 +239,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="남성전용" data-search="다낭 돈키호테 vip 누루 코스 및 이용방법 다낭 남성전용">
         <a class="thumb" href="venues/38.html">
           <img src="venues/banners/banner-38.webp" alt="다낭 돈키호테 Vip 누루 코스 및 이용방법" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="38" aria-label="즐겨찾기">♡</button>
         </a>
@@ -252,7 +254,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="선짜" data-cat="남성전용" data-search="다낭 수 사우나 이용 및 예약 다낭-선짜 남성전용">
         <a class="thumb" href="venues/61.html">
           <img src="venues/banners/banner-61.webp" alt="다낭 수 사우나 이용 및 예약" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="61" aria-label="즐겨찾기">♡</button>
         </a>
@@ -267,7 +269,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="황제투어" data-search="다낭 hyena인증 황제투어 다낭 황제투어">
         <a class="thumb" href="venues/69.html">
           <img src="venues/banners/banner-69.webp" alt="다낭 HYENA인증 황제투어" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="69" aria-label="즐겨찾기">♡</button>
         </a>
@@ -282,7 +284,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="가라오케" data-search="다낭 준코 가라오케 예약 및 이용방법 다낭 가라오케">
         <a class="thumb" href="venues/51.html">
           <img src="venues/banners/banner-51.webp" alt="다낭 준코 가라오케 예약 및 이용방법" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="51" aria-label="즐겨찾기">♡</button>
         </a>
@@ -297,7 +299,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="가라오케" data-search="다낭 벤츠 가라오케 예약 및 이용방법 다낭 가라오케">
         <a class="thumb" href="venues/50.html">
           <img src="venues/banners/banner-50.webp" alt="다낭 벤츠 가라오케 예약 및 이용방법" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="50" aria-label="즐겨찾기">♡</button>
         </a>
@@ -312,7 +314,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="선짜" data-cat="남성전용" data-search="다낭 요정스파 이용 및 예약방법 다낭-선짜 남성전용">
         <a class="thumb" href="venues/60.html">
           <img src="venues/banners/banner-60.webp" alt="다낭 요정스파 이용 및 예약방법" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="60" aria-label="즐겨찾기">♡</button>
         </a>
@@ -327,7 +329,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="황제투어" data-search="다낭 골프&amp;황제투어 samkim golf 다낭 황제투어">
         <a class="thumb" href="venues/39.html">
           <img src="venues/banners/banner-39.webp" alt="다낭 골프&amp;황제투어 SamKim GOLF" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="39" aria-label="즐겨찾기">♡</button>
         </a>
@@ -342,7 +344,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="선짜" data-cat="가라오케" data-search="다낭 업타운 가라오케 예약 및 이용방법 다낭-선짜 가라오케">
         <a class="thumb" href="venues/64.html">
           <img src="venues/banners/banner-64.webp" alt="다낭 업타운 가라오케 예약 및 이용방법" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="64" aria-label="즐겨찾기">♡</button>
         </a>
@@ -357,7 +359,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="미케비치" data-cat="남성전용" data-search="다낭 빨간그네 이용 및 예약 다낭-미케비치 남성전용">
         <a class="thumb" href="venues/68.html">
           <img src="venues/banners/banner-68.webp" alt="다낭 빨간그네 이용 및 예약" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="68" aria-label="즐겨찾기">♡</button>
         </a>
@@ -372,7 +374,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="안하이" data-cat="가라오케" data-search="다낭 루나바 luna lounge &amp; girl's bar 이용 안내 다낭-안하이 가라오케">
         <a class="thumb" href="venues/78.html">
           <img src="venues/banners/banner-78.webp" alt="다낭 루나바 LUNA Lounge &amp; Girl's Bar 이용 안내" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="78" aria-label="즐겨찾기">♡</button>
         </a>
@@ -387,7 +389,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="황제투어" data-search="다낭 골프장 초특가 부킹 다낭 황제투어">
         <a class="thumb" href="venues/70.html">
           <img src="venues/banners/banner-70.webp" alt="다낭 골프장 초특가 부킹" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="70" aria-label="즐겨찾기">♡</button>
         </a>
@@ -402,7 +404,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="안하이" data-cat="일반마사지" data-search="다낭 캣츠 이발소 프라이빗 룸 예약 및 이용안내 다낭-안하이 일반마사지">
         <a class="thumb" href="venues/74.html">
           <img src="venues/banners/banner-74.webp" alt="다낭 캣츠 이발소 프라이빗 룸 예약 및 이용안내" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="74" aria-label="즐겨찾기">♡</button>
         </a>
@@ -417,7 +419,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="남성전용" data-search="다낭 청룡열차 다낭 남성전용">
         <a class="thumb" href="venues/33.html">
           <img src="venues/banners/banner-33.webp" alt="다낭 청룡열차" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="33" aria-label="즐겨찾기">♡</button>
         </a>
@@ -432,7 +434,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="미케비치" data-cat="남성전용" data-search="다낭 사쿠라 dlg 이용 및 예약 다낭-미케비치 남성전용">
         <a class="thumb" href="venues/66.html">
           <img src="venues/banners/banner-66.webp" alt="다낭 사쿠라 DLG 이용 및 예약" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="66" aria-label="즐겨찾기">♡</button>
         </a>
@@ -447,7 +449,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="미케비치" data-cat="남성전용" data-search="다낭 맥심스파 이용 및 예약 다낭-미케비치 남성전용">
         <a class="thumb" href="venues/62.html">
           <img src="venues/banners/banner-62.webp" alt="다낭 맥심스파 이용 및 예약" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="62" aria-label="즐겨찾기">♡</button>
         </a>
@@ -462,7 +464,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="한강" data-cat="남성전용" data-search="다낭 뉴사쿠라 위치 가격 이용방법 안내 다낭-한강 남성전용">
         <a class="thumb" href="venues/76.html">
           <img src="venues/banners/banner-76.webp" alt="다낭 뉴사쿠라 위치 가격 이용방법 안내" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="76" aria-label="즐겨찾기">♡</button>
         </a>
@@ -477,7 +479,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="가라오케" data-search="다낭 eden karaoke 다낭 가라오케">
         <a class="thumb" href="venues/72.html">
           <img src="venues/banners/banner-72.webp" alt="다낭 Eden Karaoke" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="72" aria-label="즐겨찾기">♡</button>
         </a>
@@ -492,7 +494,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="남성전용" data-search="다낭 vip 마사지 화월루 다낭 남성전용">
         <a class="thumb" href="venues/4.html">
           <img src="venues/banners/banner-4.webp" alt="다낭 Vip 마사지 화월루" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="4" aria-label="즐겨찾기">♡</button>
         </a>
@@ -507,7 +509,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="다낭기타" data-cat="남성전용" data-search="다낭 애플스파 예약 및 문의 다낭 남성전용">
         <a class="thumb" href="venues/43.html">
           <img src="venues/banners/banner-43.webp" alt="다낭 애플스파 예약 및 문의" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="43" aria-label="즐겨찾기">♡</button>
         </a>
@@ -522,7 +524,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="안하이" data-cat="남성전용" data-search="다낭 꿀스파 이용 및 예약방법 및 코스안내 다낭-안하이 남성전용">
         <a class="thumb" href="venues/73.html">
           <img src="venues/banners/banner-73.webp" alt="다낭 꿀스파 이용 및 예약방법 및 코스안내" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="73" aria-label="즐겨찾기">♡</button>
         </a>
@@ -537,7 +539,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="선짜" data-cat="가라오케" data-search="다낭 더나인 가라오케 예약 및 이용방법 다낭-선짜 가라오케">
         <a class="thumb" href="venues/63.html">
           <img src="venues/banners/banner-63.webp" alt="다낭 더나인 가라오케 예약 및 이용방법" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="63" aria-label="즐겨찾기">♡</button>
         </a>
@@ -552,7 +554,7 @@ if(location.pathname.replace(/\/+$/,'').endsWith('/index.html')){
       <article class="card recommend" data-loc="미케비치" data-cat="남성전용" data-search="다낭 베안스파 이용 및 예약 다낭-미케비치 남성전용">
         <a class="thumb" href="venues/67.html">
           <img src="venues/banners/banner-67.webp" alt="다낭 베안스파 이용 및 예약" loading="lazy">
-          <span class="status open">영업중</span>
+          <span class="status" data-hours>
           <span class="recseal">★ 추천</span>
           <button class="favbtn" data-fav="67" aria-label="즐겨찾기">♡</button>
         </a>
@@ -689,6 +691,26 @@ document.querySelectorAll('.favbtn').forEach(b=>b.addEventListener('click',e=>{
 syncFavUI();
 
 
+
+// ── 영업중/영업종료 자동 판단 ────────────────────────
+(function(){
+  function toMin(t){const p=t.split(':');return parseInt(p[0])*60+parseInt(p[1]);}
+  const now=new Date();
+  const n=now.getHours()*60+now.getMinutes();
+  document.querySelectorAll('.card').forEach(card=>{
+    const st=card.querySelector('.status');
+    const info=card.querySelector('.info span');
+    if(!st||!info)return;
+    const m=info.textContent.match(/(\d{1,2}:\d{2})~(\d{1,2}:\d{2})/);
+    if(!m){st.style.display='none';return;}
+    const open=toMin(m[1]);
+    let close=toMin(m[2]);
+    if(close<=open)close+=24*60; // 심야 영업 (자정 넘김)
+    const isOpen=(n>=open&&n<close);
+    st.textContent=isOpen?'영업중':'영업종료';
+    st.classList.toggle('closed',!isOpen);
+  });
+})();
 
 // ── 날씨·환율 위젯 ─────────────────────────────
 (function(){
