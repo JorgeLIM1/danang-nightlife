@@ -7,76 +7,58 @@
 <meta name="description" content="한국식 프리미엄 스파 · 사우나 · 때밀이 · 마사지 · 12:00~01:00">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
-:root{--paper:#f7f1e7;--ink:#221c15;--accent:#b3402e;--gold:#a9803a;--soft:#efe6d6;--line:#ddd0ba}
+:root{--bg:#0f0f12;--panel:#1a1a20;--card:#22222a;--accent:#ff5a7a;--gold:#f2b705;--text:#f2f2f2;--muted:#9a9aa5;--line:#2a2a33}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6}
-a{color:inherit}
-.topbar{position:sticky;top:0;z-index:10;background:rgba(247,241,231,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(15,15,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar .inner{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
 .back{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
-.crumb{font-size:12px;color:#8a7a5f;letter-spacing:.04em}
-.hero{max-width:760px;margin:0 auto;padding:28px 20px 8px}
-.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;border-radius:2px}
-.hero h1{font-family:Georgia,'Apple SD Gothic Neo',serif;font-size:34px;line-height:1.15;margin-top:14px;letter-spacing:-.5px}
-.hero .sub{font-size:16px;color:#6f6047;margin-top:8px}
+.back:hover{filter:brightness(1.2)}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.hero{max-width:760px;margin:0 auto;padding:32px 20px 8px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:3px 12px;border-radius:999px}
+.hero h1{font-size:30px;line-height:1.2;margin-top:14px;letter-spacing:-.5px}
+.hero .sub{font-size:15px;color:var(--muted);margin-top:8px}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pill{font-size:13px;background:var(--soft);border:1px solid var(--line);padding:5px 12px;border-radius:2px}
+.pill{font-size:13px;background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
 .pill b{color:var(--accent)}
-.hero-img{max-width:760px;margin:20px auto 0;padding:0 20px}
-.hero-img img{width:100%;border-radius:4px;display:block;box-shadow:0 10px 30px rgba(60,40,20,.12)}
 .body{max-width:760px;margin:0 auto;padding:8px 20px 60px}
 section{margin-top:36px}
-h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px;display:inline-block}
-.menu-list{display:flex;flex-direction:column;gap:2px}
-.menu-row{display:flex;align-items:baseline;gap:6px;font-size:15px;padding:10px 0;border-bottom:1px dashed var(--line)}
-.m-name{font-weight:600}
-.dots{flex:1;border-bottom:2px dotted #c8b892;transform:translateY(-4px);min-width:20px}
-.m-price{font-weight:700;color:var(--accent);white-space:nowrap}
-.m-empty{color:#8a7a5f;font-size:14px}
+h2{font-size:19px;letter-spacing:-.2px;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:16px;display:inline-block}
+.vd-info .vd-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px}
+.vd-info h3{font-size:15px;margin-bottom:6px;color:var(--gold)}
+.vd-info p{font-size:14px;white-space:pre-line;color:var(--text)}
+.vd-info ul{margin:6px 0 0 18px;font-size:14px}
+.vd-info .ok{margin-top:8px;font-size:13px;color:var(--muted)}
+.ptable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px;background:var(--card);border-radius:10px;overflow:hidden}
+.ptable th,.ptable td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.ptable th{background:var(--panel);font-weight:700;color:var(--gold)}
+.ptable td{color:var(--text)}
+.chul-bu{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
+.chul-bu img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.m-empty{color:var(--muted);font-size:14px}
 .fact-list{list-style:none;display:flex;flex-direction:column;gap:10px}
-.fact-list li{position:relative;padding-left:22px;font-size:15px;color:#4a3f2e}
+.fact-list li{position:relative;padding-left:22px;font-size:15px;color:var(--text)}
 .fact-list li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:var(--gold);border-radius:50%}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.shot img{width:100%;border-radius:3px;display:block}
-.shot:first-child{grid-column:1/-1}
 .actions{display:flex;flex-direction:column;gap:10px}
-.c-btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:4px;background:var(--cbg);color:var(--cfg);font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.02em}
-.c-btn:hover{filter:brightness(.95)}
-.map-btn{display:block;text-align:center;margin-top:12px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:12px;border-radius:4px}
+.c-btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:8px;background:var(--cbg);color:var(--cfg);font-weight:700;font-size:15px;letter-spacing:.02em}
+.c-btn:hover{filter:brightness(.92)}
+.map-btn{display:block;text-align:center;margin-top:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:12px;border-radius:8px}
 .map-btn:hover{background:var(--accent);color:#fff}
-.source{margin-top:24px;font-size:12px;color:#8a7a5f;text-align:center}
-.source a{color:var(--accent)}
-.gallery-title{margin-top:8px}
-@media(min-width:600px){.gallery{grid-template-columns:repeat(3,1fr)}.shot:first-child{grid-column:span 3}}
-
 .related{margin-top:40px}
-.related h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px;display:inline-block}
-.related-sub{font-size:12px;color:#8a7a5f;letter-spacing:.06em;margin-bottom:14px}
+.related h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:6px;display:inline-block}
+.related-sub{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:14px}
 .rel-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:560px){.rel-grid{grid-template-columns:repeat(3,1fr)}}
-.rel-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
-.rel-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(60,40,20,.12)}
+.rel-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--text);transition:transform .15s,box-shadow .15s}
+.rel-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,90,122,.15)}
 .rel-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .rel-card .rb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
-.rel-card .rc-chip{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:2px}
+.rel-card .rc-chip{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:999px}
 .rel-card .rc-title{font-size:14px;font-weight:700;line-height:1.3}
-.rel-card .rc-meta{font-size:12px;color:#8a7a5f}
-.rel-brand{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.04em}
-
-}
-
-
-.vd-info .vd-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px}
-.vd-info h3{font-size:15px;margin-bottom:6px;color:var(--ink)}
-.vd-info p{font-size:13.5px;white-space:pre-line;color:var(--text)}
-.vd-info ul{margin:6px 0 0 18px;font-size:13.5px}
-.vd-info .ok{margin-top:6px;font-size:13px}
-.ptable{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
-.ptable th,.ptable td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-.ptable th{background:var(--card);font-weight:700}
-.ptable td:first-child{font-weight:600}
-.chul-bu{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
-.chul-bu img{width:100%;border-radius:6px;border:1px solid var(--line)}
+.rel-card .rc-meta{font-size:12px;color:var(--muted)}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:40px}
 </style>
 </head>
 <body>
@@ -93,7 +75,7 @@ h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2
 </header>
 <div class="hero-img"><img src="banners/banner-73.webp" alt="다낭 꿀스파 이용 및 예약방법 및 코스안내"></div>
 <div class="body">
-<section class="vd-info"><h2>업소 소개</h2><div class="vd-card"><h3>왜 꿀스파인가요?</h3><p>다낭 꿀스파(Honey Spa) 는 안하이 117-119 Chính Hữu에 위치한 한국식 프리미엄 스파입니다. 룸 12개 규모의 프라이빗한 공간에서 사우나, 한국식 때밀이, 바디마사지 를 편하게 즐길 수 있습니다. 저녁 비행기 손님을 위한 휴식공간과 스낵바도 운영합니다.</p><div class="ok"></div></div></section><section class="menu"><h2>코스 &amp; 가격</h2><table class="ptable"><tbody><tr><th>마사지 코스 · 60분</th></tr><tr><th>사우나 + 족욕 + 바디마사지 + 마무리 60분</th><td>60분</td><td>200만동</td></tr><tr><th>스페셜 코스 · 90분</th></tr><tr><th>사우나 + 목욕(때밀이) + 얼굴관리 + 전신 관리 + 마무리 BEST 90분</th><td>90분</td><td>250만동</td></tr></tbody></table></section>
+<section class="vd-info"><h2>업소 소개</h2><div class="vd-card"><h3>왜 꿀스파인가요?</h3><p>다낭 꿀스파(Honey Spa) 는 안하이 117-119 Chính Hữu에 위치한 한국식 프리미엄 스파입니다. 룸 12개 규모의 프라이빗한 공간에서 사우나, 한국식 때밀이, 바디마사지 를 편하게 즐길 수 있습니다. 저녁 비행기 손님을 위한 휴식공간과 스낵바도 운영합니다.</p><div class="ok"></div></div></section><section class="menu"><h2>코스 &amp; 가격</h2><table class="ptable"><tbody><tr><td>마사지 코스 · 60분</td><td>사우나 + 족욕 + 바디마사지 + 마무리 60분</td><td>60분</td><td>200만동</td></tr><tr><td>스페셜 코스 · 90분</td><td>사우나 + 목욕(때밀이) + 얼굴관리 + 전신 관리 + 마무리 BEST 90분</td><td>90분</td><td>250만동</td></tr></tbody></table></section>
 
 <section class="reserve"><h2>예약 · 문의</h2><div class="actions"><a class="c-btn" style="--cbg:#ffee00;--cfg:#191600" href="http://qr.kakao.com/talk/5SsC_UYoEzjwfa5_zrsySRfTflE-" target="_blank" rel="noopener">카카오톡</a><a class="c-btn" style="--cbg:#2AABEE;--cfg:#fff" href="https://t.me/vnhyena69" target="_blank" rel="noopener">텔레그램</a><a class="c-btn" style="--cbg:#25D366;--cfg:#fff" href="https://wa.me/84775840941" target="_blank" rel="noopener">WhatsApp</a><a class="c-btn" style="--cbg:#06C755;--cfg:#fff" href="https://line.me/ti/p/Tw4A7VEQpG" target="_blank" rel="noopener">LINE</a><a class="c-btn" style="--cbg:#07C160;--cfg:#fff" href="https://u.wechat.com/kGkuURMpxpe9ll5GrA72cm0?s=3" target="_blank" rel="noopener">WeChat</a></div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=16.0720341,108.2400891" target="_blank" rel="noopener">구글맵에서 보기 →</a></section>
 <section class="related"><h2>관련 업소</h2><p class="related-sub">같은 브랜드 · 가까운 위치 순으로 추천합니다</p><div class="rel-grid"><a class="rel-card" href="66.html">
