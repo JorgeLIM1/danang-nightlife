@@ -63,6 +63,19 @@ h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2
 .rel-card .rc-meta{font-size:12px;color:#8a7a5f}
 .rel-brand{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.04em}
 
+
+.venue-banner{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 4px 16px rgba(60,40,20,.08)}
+.vb-inner{display:flex;gap:0;align-items:stretch}
+.vb-thumb{width:140px;min-height:140px;flex-shrink:0;position:relative;overflow:hidden}
+.vb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vb-body{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.vb-chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:2px;align-self:flex-start}
+.vb-title{font-size:16px;font-weight:700;line-height:1.3;color:var(--ink)}
+.vb-meta{font-size:13px;color:#8a7a5f;display:flex;gap:10px;flex-wrap:wrap}
+.vb-cta{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:#fff;background:var(--accent);padding:7px 16px;border-radius:4px;text-decoration:none;align-self:flex-start}
+.vb-cta:hover{filter:brightness(.9)}
+@media(max-width:480px){.vb-thumb{width:100px;min-height:100px}.vb-title{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -81,7 +94,15 @@ h2{font-family:Georgia,serif;font-size:20px;letter-spacing:-.2px;border-bottom:2
 <div class="body">
 <section class="menu"><h2>코스 &amp; 가격</h2><div class="menu-list"><div class="menu-row"><span class="m-name">A코스</span><span class="dots"></span><span class="m-price">160만동 (터치 미포함) 손케어</span></div><div class="menu-row"><span class="m-name">B코스</span><span class="dots"></span><span class="m-price">200만동 입케어 [청룡열차 시그니처]</span></div><div class="menu-row"><span class="m-name">C코스</span><span class="dots"></span><span class="m-price">300만동</span></div><div class="menu-row"><span class="m-name">: A코스</span><span class="dots"></span><span class="m-price">160만동 (터치 미포함, 손케어) · B코스 200만동 (입케어, 청룡열차 시그니처) · C코스 300만동.</span></div><div class="menu-row"><span class="m-name">:</span><span class="dots"></span><span class="m-price">160만동 (터치 미포함) · 손케어</span></div></div></section>
 <section class="facts"><h2>알아두면 좋은 점</h2><ul class="fact-list"><li>다낭 이용 안내</li><li>영업 12:00~23:00</li><li>카카오톡 예약</li><li>매장 방문 전 예약 권장</li></ul></section>
-<section class="photos"><h2>매장 사진</h2><div class="gallery"><figure class="shot"><img src="https://vn-hyena.com/data/file/danang/7b018c827432d9b37a214761cfb43782_zoH7VcQ2_f4f4ffc435d47c379dcd771561456661b778156d.webp" alt="다낭 청룡열차 사진 1" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/editor/2609/thumb-dragon_igPXVlBA_01_900x1637.webp" alt="다낭 청룡열차 사진 2" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/editor/2609/thumb-dragon_Z1q0PNSL_02_900x1230.webp" alt="다낭 청룡열차 사진 3" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/editor/2609/thumb-dragon_dQ8oQFGf_03_900x1454.webp" alt="다낭 청룡열차 사진 4" loading="lazy"></figure><figure class="shot"><img src="https://vn-hyena.com/data/editor/2609/thumb-dragon_kUerHViE_04_900x1623.webp" alt="다낭 청룡열차 사진 5" loading="lazy"></figure></div></section>
+<div class="venue-banner"><div class="vb-inner">
+  <div class="vb-thumb"><img src="banners/banner-33.webp" alt="다낭 청룡열차" loading="lazy"></div>
+  <div class="vb-body">
+    <div style="display:flex;gap:6px;align-items:center"><span class="vb-chip">남성전용</span><span class="vb-chip" style="color:var(--gold);border-color:var(--gold)">★ 추천</span></div>
+    <div class="vb-title">다낭 청룡열차</div>
+    <div class="vb-meta"><span>📍 다낭</span><span>🕒 12:00~23:00</span><span>👁 12,723</span></div>
+    <a class="vb-cta" href="https://vn-hyena.com/bbs/board.php?bo_table=danang&amp;wr_id=33" target="_blank" rel="noopener">원본 페이지 보기 →</a>
+  </div>
+</div></div>
 <section class="reserve"><h2>예약 · 문의</h2><div class="actions"><a class="c-btn" style="--cbg:#ffee00;--cfg:#191600" href="http://qr.kakao.com/talk/5SsC_UYoEzjwfa5_zrsySRfTflE-" target="_blank" rel="noopener">카카오톡</a><a class="c-btn" style="--cbg:#2AABEE;--cfg:#fff" href="https://t.me/vnhyena69" target="_blank" rel="noopener">텔레그램</a><a class="c-btn" style="--cbg:#25D366;--cfg:#fff" href="https://wa.me/84775840941" target="_blank" rel="noopener">WhatsApp</a><a class="c-btn" style="--cbg:#06C755;--cfg:#fff" href="https://line.me/ti/p/Tw4A7VEQpG" target="_blank" rel="noopener">LINE</a><a class="c-btn" style="--cbg:#07C160;--cfg:#fff" href="https://u.wechat.com/kGkuURMpxpe9ll5GrA72cm0?s=3" target="_blank" rel="noopener">WeChat</a></div><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=16.0704351,108.2364421" target="_blank" rel="noopener">구글맵에서 보기 →</a></section>
 <section class="related"><h2>관련 업소</h2><p class="related-sub">같은 브랜드 · 가까운 위치 순으로 추천합니다</p><div class="rel-grid"><a class="rel-card" href="61.html">
           <img src="https://vn-hyena.com/data/file/danang/thumb-7b018c827432d9b37a214761cfb43782_bg6OmuA8_07682751ed0833e9337726aabc23401b01bb2d88_400x500.webp" alt="다낭 수 사우나 이용 및 예약" loading="lazy">
