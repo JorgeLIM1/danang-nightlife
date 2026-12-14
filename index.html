@@ -100,7 +100,6 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-t
 <header class="hero">
   <h1><span class="accent">유흥나우</span> · 다낭 밤문화 커뮤니티</h1>
   <p>남성전용 스파 · 가라오케 · 황제투어 — 다낭 유흥 업소 정보</p>
-  <span class="badge">매주 주간 로테이션 추천</span>
 </header>
 <div class="wrap">
   <div class="toolbar">
@@ -494,22 +493,6 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-t
   © 2026 yungnow.com · All Rights Reserved
 </footer>
 <script>
-// 주간 로테이션: ISO 주号为 기준에 따라 추천 카드 순서를 회전 (매주 자동으로 다른 업소가 앞단에)
-(function(){
-  function isoWeek(d){
-    const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
-    const day=t.getUTCDay()||7;
-    t.setUTCDate(t.getUTCDate()+4-day);
-    const yStart=new Date(Date.UTC(t.getUTCFullYear(),0,4));
-    return Math.ceil((((t-yStart)/86400000)+1)/7);
-  }
-  const week=isoWeek(new Date());
-  const grid=document.getElementById('grid');
-  const cards=Array.from(grid.querySelectorAll('.card'));
-  const offset=week%cards.length;
-  for(let i=0;i<offset;i++){grid.appendChild(cards.shift());}
-})();
-
 // 검색 + 정렬 + 필터
 const searchInput=document.getElementById('search');
 const sortSel=document.getElementById('sort');
