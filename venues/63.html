@@ -7,6 +7,19 @@
 <meta name="description" content="시스루 가라오케 · 한국식 KTV · 17:00~03:00">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
+
+.contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,15,18,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.contact-bar .cb-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.contact-bar .cb-info{flex:1;min-width:0}
+.contact-bar .cb-label{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.contact-bar .cb-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.contact-bar .cb-hours{font-size:11px;color:var(--muted)}
+.contact-bar .cb-btns{display:flex;gap:8px;flex-shrink:0}
+.contact-bar .cb-btn{display:flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:700;color:#191600;background:#ffee00}
+.contact-bar .cb-btn.tg{background:#2AABEE;color:#fff}
+.contact-bar .cb-btn:active{filter:brightness(.9)}
+body{padding-bottom:84px}
+
 .hero-img{max-width:760px;margin:20px auto 0;padding:0 20px}
 .hero-img img{width:100%;max-width:400px;border-radius:12px;display:block;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 :root{--bg:#0f0f12;--panel:#1a1a20;--card:#22222a;--accent:#ff5a7a;--gold:#f2b705;--text:#f2f2f2;--muted:#9a9aa5;--line:#2a2a33}
@@ -94,5 +107,7 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-t
         </a></div></section>
 <p class="source">원본 데이터: <a href="https://vn-hyena.com/bbs/board.php?bo_table=danang&amp;wr_id=63" target="_blank" rel="noopener">vn-hyena.com</a> · 사진: 매장 제공</p>
 </div>
+
+<div class="contact-bar"><div class="cb-inner"><div class="cb-info"><div class="cb-label">이 업소 연락</div><div class="cb-name">다낭 더나인 가라오케 예약 및 이용방법</div><div class="cb-hours">17:00~03:00</div></div><div class="cb-btns"><a class="cb-btn" href="http://qr.kakao.com/talk/5SsC_UYoEzjwfa5_zrsySRfTflE-" target="_blank" rel="noopener">카카오톡</a><a class="cb-btn tg" href="https://t.me/vnhyena69" target="_blank" rel="noopener">텔레그램</a></div></div></div>
 </body>
 </html>
