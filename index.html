@@ -54,7 +54,7 @@
 <style>
 :root{--bg:#0f0f12;--panel:#1a1a20;--card:#22222a;--accent:#ff5a7a;--gold:#f2b705;--text:#f2f2f2;--muted:#9a9aa5}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.5}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.5;padding-bottom:76px}
 a{color:inherit;text-decoration:none}
 .hero{background:linear-gradient(135deg,#2a1030,#12121a 60%);padding:56px 20px 36px;text-align:center;border-bottom:1px solid #2a2a33}
 .hero h1{font-size:32px;letter-spacing:-.5px}
@@ -127,9 +127,9 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:12px;border-t
 .favbtn{position:absolute;bottom:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(15,15,18,.75);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
 .favbtn.on{color:var(--gold)}
 .cmp-check{position:absolute;top:8px;left:8px;z-index:2;display:none;width:22px;height:22px;accent-color:var(--accent)}
-body.cmp-on .cmp-check{display:block}
-body.cmp-on .status{left:38px}
-.cmp-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,15,18,.97);backdrop-filter:blur(10px);border-top:1px solid #2a2a33;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none}
+.cmp-check{display:block}
+.status{left:38px}
+.cmp-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,15,18,.97);backdrop-filter:blur(10px);border-top:1px solid #2a2a33;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:block}
 body.cmp-on .cmp-bar{display:block}
 .cmp-bar .inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .cmp-toggle{background:var(--card);border:1px solid #2e2e38;color:var(--text);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
@@ -713,10 +713,7 @@ syncFavUI();
 
 // ── 비교 모드 ─────────────────────────────────
 document.getElementById('cmpToggle').addEventListener('click',()=>{
-  document.body.classList.toggle('cmp-on');
-  const on=document.body.classList.contains('cmp-on');
-  document.getElementById('cmpToggle').classList.toggle('on',on);
-  if(!on){document.querySelectorAll('.cmp-check').forEach(c=>{c.checked=false});updateCmpCount();}
+  document.querySelectorAll('.cmp-check').forEach(c=>{c.checked=false});updateCmpCount();
 });
 function updateCmpCount(){
   const n=[...document.querySelectorAll('.cmp-check:checked')].length;
